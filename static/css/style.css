@@ -1224,9 +1224,7 @@ h4 {
     100% { opacity: 0; }
 }
 
-/* ==========================================
-   FULL-PAGE SCANNING EFFECT
-   ========================================== */
+/* FULL-PAGE SCANNING EFFECT*/
 
 .page-scan-overlay {
     position: absolute;
@@ -1535,5 +1533,68 @@ h4 {
     .qr-icon {
         animation: none !important;
         transition: none !important;
+    }
+}
+/* =================================
+   MINIMAL NINJA BLADE LOADER
+================================= */
+
+#page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.75);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#page-loader.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.ninja-blade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.2));
+    animation: blade-spin 1s linear infinite;
+}
+
+/* Blade spinning while loading */
+@keyframes blade-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Ninja blade thrown away */
+.ninja-blade.throw {
+    animation: blade-throw 0.65s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes blade-throw {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(110vw, -90vh) rotate(1080deg) scale(0.2);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ninja-blade {
+        animation: none;
     }
 }

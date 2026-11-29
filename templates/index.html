@@ -9,6 +9,47 @@
 
 </head>
 <body>
+    <div id="page-loader">
+    <div class="ninja-blade" id="ninja-blade">
+        <svg viewBox="0 0 100 100" width="75" height="75"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <!-- Four-point ninja shuriken -->
+            <path
+                d="M50 3
+                   L61 36
+                   L97 50
+                   L61 61
+                   L50 97
+                   L39 61
+                   L3 50
+                   L39 39 Z"
+                fill="#bfc5ce"
+                stroke="#343a40"
+                stroke-width="3"
+                stroke-linejoin="round"
+            />
+
+            <!-- Inner detailing -->
+            <path
+                d="M50 3 L50 50 L97 50
+                   M50 97 L50 50 L3 50"
+                stroke="#727b86"
+                stroke-width="2"
+                fill="none"
+            />
+
+            <!-- Centre -->
+            <circle cx="50" cy="50" r="9"
+                    fill="#ff304f"
+                    stroke="#343a40"
+                    stroke-width="3"/>
+
+            <circle cx="50" cy="50" r="3" fill="#ffffff"/>
+
+        </svg>
+    </div>
+</div>
     <nav class="navbar">
         <div class="logo">
             <img src="{{ url_for('static', filename='img/logo.png') }}" alt="AttendX Logo" style="height: 32px;">

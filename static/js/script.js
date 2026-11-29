@@ -172,9 +172,7 @@ if (
     });
 }
 
-// ==========================================
 // ATTENDX - SIMULATED VOICE RECORDING
-// ==========================================
 
 const voiceButton = document.querySelector('.voice-trigger');
 
@@ -233,5 +231,32 @@ if (qrButton) {
         }, 1200);
     });
 }
+/*NINJA BLADE LOADING ANIMATION*/
 
+const pageLoader = document.getElementById('page-loader');
+const ninjaBlade = document.getElementById('ninja-blade');
+
+if (pageLoader && ninjaBlade) {
+
+    const launchBlade = () => {
+        ninjaBlade.classList.add('throw');
+
+        setTimeout(() => {
+            pageLoader.classList.add('loader-hidden');
+
+            setTimeout(() => {
+                pageLoader.remove();
+            }, 350);
+
+        }, 650);
+    };
+
+    if (document.readyState === 'complete') {
+        setTimeout(launchBlade, 300);
+    } else {
+        window.addEventListener('load', () => {
+            setTimeout(launchBlade, 300);
+        }, { once: true });
+    }
+}
 });
